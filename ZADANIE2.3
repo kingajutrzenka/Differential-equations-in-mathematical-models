@@ -1,0 +1,32 @@
+
+r = 0.5;
+K = 1000;
+
+tVals = 0:0.25:4;
+NVals = 0:100:1200;
+
+figure
+hold on
+
+len = 0.25;
+
+for t = tVals
+    for N = NVals
+        m = r * N * (1 - N / K);
+
+        x1 = t;
+        y1 = N;
+        x2 = t + len;
+        y2 = N + m * len;
+
+        plot([x1 x2], [y1 y2], 'Color', [0.5 0 0.7], 'LineWidth', 1)
+    end
+end
+
+grid on
+xlabel('t')
+ylabel('N(t)')
+title('Pole kierunków dla dN/dt = 0.5N(1 - N/1000)')
+xlim([-0.5 4.5])
+ylim([-100 1300])
+hold off
